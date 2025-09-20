@@ -1,0 +1,59 @@
+/* Genel */
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family: "Times New Roman", Times, serif;color:#111}
+a{color:inherit;text-decoration:none}
+
+/* Sayfa ortak ayar */
+.page{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+
+/* --- SAYFA 1 STİL --- */
+/* Arka planı ayrı bir pseudo-element ile koyup blur/soluk uyguluyoruz.
+   İçerik position:relative; z-index:2 ile net görünür. */
+.page1{position:relative;overflow:hidden}
+
+/* arka plan layer */
+.page1::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image: url('ahlar köprüsü.png');
+  background-size:cover;
+  background-position:center;
+  filter: blur(8px) brightness(0.55);
+  transform:scale(1.03);
+  z-index:1;
+}
+
+/* içerik net, önde */
+.page1 .content{position:relative;z-index:2;max-width:1000px;padding:40px}
+
+/* İsim stili */
+.names{font-style:italic;font-weight:700;font-size:clamp(40px,8vw,96px);margin:0;color:#000;line-height:1}
+/* Davetiye metni */
+.invite{font-style:italic;font-size:clamp(16px,2.8vw,24px);margin:24px 0;color:#000;max-width:760px;margin-left:auto;margin-right:auto;line-height:1.6}
+/* Kaydır notu (en altta) */
+.scroll-note{font-family:Calibri, Arial, sans-serif;font-size:14px;margin-top:60px;color:#111;opacity:0.9}
+
+/* --- SAYFA 2 STİL --- */
+.page2{background:linear-gradient(180deg,#eaf7ea,#ddefdc);color:#123;min-height:70vh;padding:60px}
+.page2 h2{font-size:32px;margin-bottom:8px}
+.route-btn{display:inline-block;margin:14px 0;padding:10px 18px;background:#3ea45a;color:white;border-radius:6px;font-weight:600}
+
+/* geri sayım */
+.countdown{margin-top:20px;font-size:18px}
+
+/* --- SAYFA 3 STİL --- */
+.page3{position:relative;min-height:70vh;background-image:url('İSTEME.jpg');background-size:cover;background-position:center;padding:40px;display:flex;align-items:flex-end}
+/* formun sayfa içinde aşağıda konumlanması */
+.rsvp-form{width:100%;max-width:420px;margin:0 auto 30px;background:rgba(255,255,255,0.9);padding:18px;border-radius:8px;text-align:left}
+.rsvp-form label{font-weight:600;margin-top:6px;display:block}
+.rsvp-form input{width:100%;padding:8px;margin-top:6px;border:1px solid #ccc;border-radius:4px}
+.submit-btn{display:inline-block;margin-top:12px;background:#3ea45a;color:#fff;border:0;padding:10px 14px;border-radius:6px;cursor:pointer}
+
+/* responsive */
+@media(max-width:600px){
+  .invite{padding:0 10px}
+  .names{font-size:36px}
+  .page2{padding:30px}
+  .page3{padding:20px}
+}
